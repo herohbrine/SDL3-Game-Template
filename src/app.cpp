@@ -15,6 +15,12 @@ App::App(int sw, int sh, int vw, int vh) :
         running = false;
     }
 
+    //init ttf
+    if (!TTF_Init()) {
+        std::cerr << "Failed to init SDL_ttf: " << SDL_GetError() << std::endl;
+        running = false;
+    }
+
     window = SDL_CreateWindow(
         "SDL_Window", 
         win_width, 
@@ -47,7 +53,8 @@ App::~App() {
 
     //destroy window if it exists
     if (window) {SDL_DestroyWindow(window);}
-    
+
+    TTF_Quit();
     SDL_Quit(); //stop SDL
 }
 
