@@ -1,0 +1,101 @@
+#include "app.hpp"
+
+//public
+App::App(int sw, int sh, int vw, int vh) : 
+    win_width(sw), 
+    win_height(sh), 
+    width(vw), 
+    height(vh) 
+{   
+    running = true;
+
+    //init SDL
+    if (!SDL_Init(SDL_INIT_VIDEO)) {
+        std::cerr << "Failed to init SDL: " << SDL_GetError() << std::endl;
+        running = false;
+    }
+
+    window = SDL_CreateWindow(
+        "SDL_Window", 
+        win_width, 
+        win_height, 
+        SDL_WINDOW_RESIZABLE
+    ); //create window
+
+    //check window
+    if (!window) {
+        std::cerr << "Failed to create window: " << SDL_GetError() << std::endl; //display error
+        running = false;
+    }
+
+    renderer = SDL_CreateRenderer(window, nullptr); //create renderer
+
+    //check renderer
+    if (!renderer) {
+        std::cerr << "Failed to create window: " << SDL_GetError() << std::endl; //display error
+        SDL_DestroyWindow(window); //destroy window
+        running = false;
+    }
+
+}
+
+App::~App() {
+    shutdown();
+
+    //destroy renderer if it exists
+    if (renderer) {SDL_DestroyRenderer(renderer);}
+
+    //destroy window if it exists
+    if (window) {SDL_DestroyWindow(window);}
+    
+    SDL_Quit(); //stop SDL
+}
+
+void App::run() {
+    handle_events();
+    update();
+    draw();
+}
+
+void App::shutdown() {
+    //TODO
+}
+
+//getters
+bool App::is_running() const {return running;} //return App::running
+
+//private
+void App::handle_events() {
+    while (SDL_PollEvent(&event)) {
+        if (event.type == SDL_EVENT_QUIT) {
+            running = false;
+        }
+    }
+}
+
+void App::update() {
+
+    //TODO
+
+}
+
+void App::draw() {
+
+    //clear screen
+    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+    SDL_RenderClear(renderer);
+
+    //draw game
+    SDL_FRect dst = {
+        100.0f,
+        100.0f, 
+        100.0f, 
+        100.0f   
+    };  
+
+    SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
+    SDL_RenderFillRect(renderer, &dst); //draw test rectangle
+
+    SDL_RenderPresent(renderer); //present screen
+
+}
