@@ -7,10 +7,13 @@ Requires:
  - gcc/g++
 
 **Linux**
+
 run "make" in source directory
 
 **Windows**
+
 Compile it yourself (not ready, coming soon)
 
-**Macos**
+**MacOS**
+
 Compile it yourself (not ready, coming soon)
