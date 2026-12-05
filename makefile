@@ -4,7 +4,7 @@ PKG_CONFIG = pkg-config
 TARGET = build/game
 
 # SDL libraries
-SDL_PACKAGES = sdl3
+SDL_PACKAGES = sdl3 sdl3-ttf sdl3-image
 
 # Compiler settings
 CXXFLAGS = -std=c++20 -Wall -Wextra -O2

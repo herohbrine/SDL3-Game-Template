@@ -6,12 +6,17 @@
 #include <SDL3_ttf/SDL_ttf.h>
 #include <SDL3_image/SDL_image.h>
 
+#include "text.hpp"
+
 class App {
 public:
 
     //constructors
     App(int sw, int sh, int vw, int vh);
     ~App();
+
+    //modules
+    Text text;
 
     void run();
     void shutdown();
