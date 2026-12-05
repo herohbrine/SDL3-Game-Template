@@ -44,7 +44,7 @@ App::App(int sw, int sh, int vw, int vh) :
     }
 
     //set font via text
-    text.setfont(renderer, "assets/monogram.ttf", 32);
+    text.setfont(renderer, "src/assets/monogram.ttf", 32);
 
 }
 
@@ -68,7 +68,7 @@ void App::run() {
 }
 
 void App::shutdown() {
-    //TODO
+    text.unload_font();
 }
 
 //getters
@@ -105,6 +105,8 @@ void App::draw() {
 
     SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
     SDL_RenderFillRect(renderer, &dst); //draw test rectangle
+
+    text.write("Dumb, bih!", 100, 100);
 
     SDL_RenderPresent(renderer); //present screen
 
