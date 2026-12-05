@@ -44,7 +44,7 @@ App::App(int sw, int sh, int vw, int vh) :
     }
 
     //set font via text
-    text.setfont(renderer, "src/assets/monogram.ttf", 32);
+    text.set_font(renderer, "src/assets/monogram.ttf", 32);
 
 }
 

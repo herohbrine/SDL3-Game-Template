@@ -135,9 +135,9 @@ void Text::write(std::string text, float x, float y, AlignType align) {
 
 }
 
-//public
-void unload_font() {
+void Text::unload_font() {
 
+    //unload font
     glyphs.clear();
     TTF_CloseFont(font);
     font = nullptr;
