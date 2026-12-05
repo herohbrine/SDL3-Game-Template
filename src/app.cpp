@@ -5,7 +5,7 @@ App::App(int sw, int sh, int vw, int vh) :
     win_width(sw), 
     win_height(sh), 
     width(vw), 
-    height(vh) 
+    height(vh)
 {   
     running = true;
 
@@ -42,6 +42,9 @@ App::App(int sw, int sh, int vw, int vh) :
         SDL_DestroyWindow(window); //destroy window
         running = false;
     }
+
+    //init texman
+    texman.init(renderer);
 
     //set font via text
     text.set_font(renderer, "src/assets/monogram.ttf", 32);
@@ -103,8 +106,7 @@ void App::draw() {
         100.0f   
     };  
 
-    SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
-    SDL_RenderFillRect(renderer, &dst); //draw test rectangle
+    SDL_RenderTexture(renderer, texman.get("fuck")->texture, NULL, &dst);
 
     text.write("Dumb, bih!", 100, 100);
 

@@ -7,6 +7,7 @@
 #include <SDL3_image/SDL_image.h>
 
 #include "text.hpp"
+#include "texman.hpp"
 
 class App {
 public:
@@ -15,9 +16,6 @@ public:
     App(int sw, int sh, int vw, int vh);
     ~App();
 
-    //modules
-    Text text;
-
     void run();
     void shutdown();
 
@@ -25,6 +23,10 @@ public:
     SDL_Window* window = nullptr;
     SDL_Renderer* renderer = nullptr;
     SDL_Event event;
+
+    //modules
+    Text text;
+    Texman texman;
 
     //getters
     bool is_running() const;
