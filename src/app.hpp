@@ -1,6 +1,7 @@
 #pragma once
 
 #include <iostream>
+#include <cstdint>
 
 #include <SDL3/SDL.h>
 #include <SDL3_ttf/SDL_ttf.h>
@@ -29,10 +30,18 @@ public:
     Texman texman;
 
     //getters
-    bool is_running() const;
+    bool is_running() const; //get App::running
+    float get_dt() const; //get dt
+    int get_fps() const; //get fps
 
 private:
 
+    int best_fps = 0;
+
+    std::uint64_t last_time = SDL_GetTicksNS();
+    float delta_time = 0.0f;
+
+    void calc_dt();
     void handle_events();
     void update();
     void draw();

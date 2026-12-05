@@ -65,6 +65,7 @@ App::~App() {
 }
 
 void App::run() {
+    calc_dt();
     handle_events();
     update();
     draw();
@@ -76,8 +77,18 @@ void App::shutdown() {
 
 //getters
 bool App::is_running() const {return running;} //return App::running
+float App::get_dt() const {return delta_time;} //get dt
+int App::get_fps() const {return static_cast<int>(1.0f/delta_time);} //get fps
 
 //private
+void App::calc_dt() {
+    std::uint64_t cur_time = SDL_GetTicksNS();
+
+    delta_time = static_cast<float>(cur_time - last_time) / 1000000000.0f;
+
+    last_time = cur_time;
+}
+
 void App::handle_events() {
     while (SDL_PollEvent(&event)) {
         if (event.type == SDL_EVENT_QUIT) {
@@ -106,9 +117,11 @@ void App::draw() {
         100.0f   
     };  
 
-    SDL_RenderTexture(renderer, texman.get("fuck")->texture, NULL, &dst);
+    if (get_fps() > best_fps) {
+        best_fps = get_fps();
+    }
 
-    text.write("Dumb, bih!", 100, 100);
+    text.write(std::to_string(best_fps), 100, 100);
 
     SDL_RenderPresent(renderer); //present screen
 
