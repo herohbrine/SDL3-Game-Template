@@ -13,7 +13,13 @@ void Texman::init(SDL_Renderer** r) {
 
     //load and store fallback texture
     load("src/assets/nulltexture.png", "nulltex");
-    nulltex = std::move(get("nulltex"));
+    nulltex = get("nulltex");
+
+    //check nulltex
+    if (!nulltex) {
+        log::error("Failed to create fallback texture");
+        return;
+    }
 }
 
 void Texman::load(const std::string& path, const std::string& key, const bool& aa) {
@@ -55,7 +61,7 @@ Texman::Texture* Texman::get(const std::string& key) {
     //check if key exist
     if (!textures.contains(key)) {
         log::error("key: \"", key, "\": dosen't exist");
-        return nulltex;
+        return nulltex; //return fallback texture
     }
 
     //get the item of key

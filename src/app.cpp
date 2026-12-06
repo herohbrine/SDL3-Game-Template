@@ -1,5 +1,4 @@
 #include "app.hpp"
-#include "logger.hpp"
 
 //public
 App::App(
@@ -55,6 +54,9 @@ App::App(
     //set font via text
     text.set_font(&renderer, "src/assets/monogram.ttf", 32);
 
+    //init graphics
+    gfx.init(&renderer);
+
 }
 
 App::~App() {
@@ -79,6 +81,7 @@ void App::run() {
 
 void App::shutdown() {
     text.unload_font();
+    texman.unload_all();
 }
 
 //getters
@@ -129,6 +132,8 @@ void App::draw() {
     if (get_fps() > best_fps) {
         best_fps = get_fps();
     }
+
+    gfx.draw_tex(texman.get("nulltex"), 0.0f, 0.0f);
 
     text.write(std::to_string(best_fps), 100, 100);
 

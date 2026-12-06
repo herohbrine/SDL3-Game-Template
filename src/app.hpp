@@ -7,9 +7,11 @@
 #include <SDL3_ttf/SDL_ttf.h>
 #include <SDL3_image/SDL_image.h>
 
+#include "logger.hpp"
 #include "text.hpp"
 #include "texman.hpp"
 #include "input.hpp"
+#include "gfx.hpp"
 
 class App {
 public:
@@ -30,6 +32,7 @@ public:
     Text text;
     Texman texman;
     Input input;
+    Graphics gfx;
 
     //getters
     bool is_running() const; //get App::running
@@ -56,4 +59,5 @@ private:
     int win_height = 0; //real height
     int width = 0; //virtual width
     int height = 0; //virtual height    
+    
 };
