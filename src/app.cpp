@@ -95,6 +95,9 @@ void App::handle_events() {
             running = false;
         }
     }
+
+    input.update();
+
 }
 
 void App::update() {

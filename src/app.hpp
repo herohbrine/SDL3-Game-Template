@@ -9,6 +9,7 @@
 
 #include "text.hpp"
 #include "texman.hpp"
+#include "input.hpp"
 
 class App {
 public:
@@ -28,6 +29,7 @@ public:
     //modules
     Text text;
     Texman texman;
+    Input input;
 
     //getters
     bool is_running() const; //get App::running
