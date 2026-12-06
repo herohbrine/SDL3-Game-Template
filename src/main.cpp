@@ -1,6 +1,6 @@
 #include "app.hpp"
 
-//GAME SETTINGS
+//APP SETTINGS
 
 //window
 constexpr int window_width = 800;
