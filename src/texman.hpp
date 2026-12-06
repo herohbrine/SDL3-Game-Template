@@ -32,15 +32,15 @@ public:
     };
 
     //functions
-    void init(SDL_Renderer** r);
-    void load(const std::string& path, const std::string& key, const bool& aa = false); //loads texture
+    void init(SDL_Renderer* r);
+    void load(const std::string& path, const std::string& key, bool aa = false); //loads texture
     Texture* get(const std::string& key); //gets texture
     void unload(const std::string& key); //unloads texture
     void unload_all(); //unloads all textures
 
 private:
 
-    SDL_Renderer** renderer;
+    SDL_Renderer* renderer;
 
     //fallback texture
     Texture* nulltex;

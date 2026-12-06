@@ -1,6 +1,6 @@
 #include "gfx.hpp"
 
-void Graphics::init(SDL_Renderer** r) {
+void Graphics::init(SDL_Renderer* r) {
 
     renderer = r;
 
@@ -8,19 +8,20 @@ void Graphics::init(SDL_Renderer** r) {
 
 void Graphics::draw_tex(
     const Texman::Texture* tex, 
-    const float& x, 
-    const float& y, 
-    const float& sx, 
-    const float& sy,
-    const float& ox,
-    const float& oy,
-    const float& r
+    float x, 
+    float y, 
+    float sx, 
+    float sy,
+    float ox,
+    float oy,
+    float r
 ) 
 {
 
     //check renderer
-    if (!renderer || !*renderer) {
+    if (!renderer) {
         log::error("renderer is invalid!");
+        return;
     }
 
     //check textire
@@ -30,14 +31,13 @@ void Graphics::draw_tex(
     }
 
     //get new x, y by ox, oy
-    const float nx = x - ox;
-    const float ny = y - oy;
+    float nx = x - ox;
+    float ny = y - oy;
 
     //scale w, h by sx, sy
-    const float w = tex->width * sx;
-    const float h = tex->height * sy;
+    float w = tex->width * sx;
+    float h = tex->height * sy;
 
-    //make rect shape
     SDL_FRect dst = {
         nx, 
         ny, 
@@ -46,6 +46,6 @@ void Graphics::draw_tex(
     };
 
     //draw
-    SDL_RenderTexture(*renderer, tex->texture, nullptr, &dst);
+    SDL_RenderTexture(renderer, tex->texture, nullptr, &dst);
 
 }

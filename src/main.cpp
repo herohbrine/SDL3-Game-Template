@@ -18,10 +18,15 @@ int main() {
         virtual_height
     );
 
+    if (!app.init()) {
+        app.quit();
+    }
+
     //mainloop
     while (app.is_running()) {
         app.run(); //app loop
     }
 
+    app.shutdown();
     return 0;
 }

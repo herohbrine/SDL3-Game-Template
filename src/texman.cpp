@@ -8,7 +8,7 @@ Texman::~Texman() {
     unload_all(); //unload all textures
 }
 
-void Texman::init(SDL_Renderer** r) {
+void Texman::init(SDL_Renderer* r) {
     renderer = r;
 
     //load and store fallback texture
@@ -22,7 +22,7 @@ void Texman::init(SDL_Renderer** r) {
     }
 }
 
-void Texman::load(const std::string& path, const std::string& key, const bool& aa) {
+void Texman::load(const std::string& path, const std::string& key, bool aa) {
 
     //check if key already exists
     if (textures.contains(key)) {
@@ -31,7 +31,7 @@ void Texman::load(const std::string& path, const std::string& key, const bool& a
     }
 
     //load texture
-    SDL_Texture* tex = IMG_LoadTexture(*renderer, path.c_str());
+    SDL_Texture* tex = IMG_LoadTexture(renderer, path.c_str());
 
     //check texture
     if (!tex) {

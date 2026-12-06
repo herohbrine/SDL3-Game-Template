@@ -17,22 +17,13 @@ class App {
 public:
 
     //constructors
-    App(const int& sw, const int& sh, const int& vw, const int& vh);
+    App(int sw, int sh, int vw, int vh);
     ~App();
 
+    bool init();
     void run();
+    void quit();
     void shutdown();
-
-    //SDL VARS
-    SDL_Window* window = nullptr;
-    SDL_Renderer* renderer = nullptr;
-    SDL_Event event;
-
-    //modules
-    Text text;
-    Texman texman;
-    Input input;
-    Graphics gfx;
 
     //getters
     bool is_running() const; //get App::running
@@ -51,13 +42,24 @@ private:
     void update();
     void draw();
 
+    //SDL VARS
+    SDL_Window* window = nullptr;
+    SDL_Renderer* renderer = nullptr;
+    SDL_Event event;
+
+    //modules
+    Text text;
+    Texman texman;
+    Input input;
+    Graphics gfx;
+
     //APP VARS
     bool running; //used for main loop
 
     //dims
-    int win_width = 0; //real widht
-    int win_height = 0; //real height
-    int width = 0; //virtual width
-    int height = 0; //virtual height    
+    int win_width = 0;
+    int win_height = 0;
+    int width = 0;
+    int height = 0;  
     
 };
