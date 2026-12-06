@@ -1,4 +1,5 @@
 #include "app.hpp"
+#include "logger.hpp"
 
 //public
 App::App(
@@ -16,13 +17,13 @@ App::App(
 
     //init SDL
     if (!SDL_Init(SDL_INIT_VIDEO)) {
-        std::cerr << "Failed to init SDL: " << SDL_GetError() << std::endl;
+        log::fatal(SDL_GetError());
         running = false;
     }
 
     //init ttf
     if (!TTF_Init()) {
-        std::cerr << "Failed to init SDL_ttf: " << SDL_GetError() << std::endl;
+        log::fatal(SDL_GetError());
         running = false;
     }
 
@@ -35,7 +36,7 @@ App::App(
 
     //check window
     if (!window) {
-        std::cerr << "Failed to create window: " << SDL_GetError() << std::endl; //display error
+        log::fatal(SDL_GetError());
         running = false;
     }
 
@@ -43,16 +44,16 @@ App::App(
 
     //check renderer
     if (!renderer) {
-        std::cerr << "Failed to create window: " << SDL_GetError() << std::endl; //display error
+        log::fatal(SDL_GetError());
         SDL_DestroyWindow(window); //destroy window
         running = false;
     }
 
     //init texman
-    texman.init(renderer);
+    texman.init(&renderer);
 
     //set font via text
-    text.set_font(renderer, "src/assets/monogram.ttf", 32);
+    text.set_font(&renderer, "src/assets/monogram.ttf", 32);
 
 }
 

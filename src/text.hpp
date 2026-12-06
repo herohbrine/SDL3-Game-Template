@@ -7,6 +7,8 @@
 #include <SDL3/SDL.h>
 #include <SDL3_ttf/SDL_ttf.h>
 
+#include "logger.hpp"
+
 class Text {
 public:
 
@@ -18,13 +20,13 @@ public:
 
     using enum AlignType;
 
-    void set_font(SDL_Renderer* r, const std::string& path, const int& size);
+    void set_font(SDL_Renderer** r, const std::string& path, const int& size);
     void write(const std::string& text, const float& x, const float& y, const AlignType& align = AlignType::left);
     void unload_font();
 
 private:
 
-    SDL_Renderer* renderer = nullptr;
+    SDL_Renderer** renderer = nullptr;
 
     struct Glyph {
         char ch;

@@ -1,7 +1,8 @@
 #include "text.hpp"
+#include "logger.hpp"
 
 void Text::set_font(
-    SDL_Renderer* r, 
+    SDL_Renderer** r, 
     const std::string& path, 
     const int& size
 ) 
@@ -16,12 +17,7 @@ void Text::set_font(
 
     //check font
     if (!font) {
-        std::cerr << 
-            "Could not load: \"" << 
-            path << 
-            "\"S\n" <<
-            SDL_GetError() << 
-            std::endl;
+        log::error(SDL_GetError());
 
         font = nullptr;
         return;
@@ -41,14 +37,14 @@ void Text::set_font(
 
         //check surface
         if (!sur) {
-            std::cerr << "Couldn't make glyph surface: " << SDL_GetError() << std::endl;
+            log::warn("Failed to make surface for char: \"", std::to_string(ch), "\"");
 
             errs = errs + 1;
             continue;
         }
 
         //get texture
-        glyph.texture = SDL_CreateTextureFromSurface(renderer, sur);
+        glyph.texture = SDL_CreateTextureFromSurface(*renderer, sur);
 
         //set dst
         glyph.dst.w = static_cast<float>(sur->w);
@@ -56,7 +52,7 @@ void Text::set_font(
 
         //check texture
         if (!glyph.texture) {
-            std::cerr << "Failed to load char: \"" << ch << "\"" << std::endl;
+            log::warn("Failed to make texture for char: \"", std::to_string(ch), "\"");
 
             errs = errs + 1;
             continue;
@@ -82,7 +78,7 @@ void Text::set_font(
 
     //display error number
     if (errs != 0) {
-        std::cout << errs << " Error(s) while load font: \"" << path << "\n"; 
+        log::warn(std::to_string(errs), " Error(s) while load font: \"", path, "\"");
     }
 
 }
@@ -151,6 +147,6 @@ void Text::write_char(Glyph& glyph, const float& x, const float& y) {
     glyph.dst.y = y;
 
     //render
-    SDL_RenderTexture(renderer, glyph.texture, NULL, &glyph.dst);
+    SDL_RenderTexture(*renderer, glyph.texture, NULL, &glyph.dst);
 
 }

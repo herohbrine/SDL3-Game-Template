@@ -8,7 +8,7 @@ Texman::~Texman() {
     unload_all(); //unload all textures
 }
 
-void Texman::init(SDL_Renderer* r) {
+void Texman::init(SDL_Renderer** r) {
     renderer = r;
 
     //load and store fallback texture
@@ -20,24 +20,16 @@ void Texman::load(const std::string& path, const std::string& key, const bool& a
 
     //check if key already exists
     if (textures.contains(key)) {
-        std::cerr << "Key: \"" << key << "\": already exists" << std::endl;
+        log::error("key: \"", key, "\": already exists");
         return;
     }
 
     //load texture
-    SDL_Texture* tex = IMG_LoadTexture(renderer, path.c_str());
+    SDL_Texture* tex = IMG_LoadTexture(*renderer, path.c_str());
 
     //check texture
     if (!tex) {
-        std::cerr << 
-            "Failed to load texture: path: \"" << 
-            path << 
-            "\" key: \"" << 
-            key << 
-            "\": " << 
-            SDL_GetError() << 
-            std::endl;
-
+        log::error(SDL_GetError());
         return;
     }
 
@@ -49,11 +41,12 @@ void Texman::load(const std::string& path, const std::string& key, const bool& a
     //make smart poiner of texture
     auto t = std::make_unique<Texture>();
     t->texture = tex;
+    t->key = key;
     SDL_GetTextureSize(t->texture, &t->width, &t->height);
 
     textures.insert({key, std::move(t)}); //move smart pointer to textures
 
-    std::cout << "Loaded: \"" << path << "\" as: \"" << key << "\"" << std::endl;
+    log::debug("Loaded: \"", path, "\" as: \"", key, "\"");
 
 }
 
@@ -61,7 +54,7 @@ Texman::Texture* Texman::get(const std::string& key) {
 
     //check if key exist
     if (!textures.contains(key)) {
-        std::cerr << "Key: \"" << key << "\": dosen't exist" << std::endl;
+        log::error("key: \"", key, "\": dosen't exist");
         return nulltex;
     }
 
@@ -79,7 +72,7 @@ void Texman::unload(const std::string& key) {
 
     //check if key exists
     if (!textures.contains(key)) {
-        std::cerr << "key doesn't exist: \"" << key << "\"" << std::endl;   
+        log::error("key: \"", key, "\": dosen't exist");
         return;
     }
 
