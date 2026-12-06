@@ -15,7 +15,7 @@ class App {
 public:
 
     //constructors
-    App(int sw, int sh, int vw, int vh);
+    App(const int& sw, const int& sh, const int& vw, const int& vh);
     ~App();
 
     void run();

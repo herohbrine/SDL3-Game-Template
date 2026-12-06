@@ -18,8 +18,8 @@ public:
 
     using enum AlignType;
 
-    void set_font(SDL_Renderer* r, std::string path, int size);
-    void write(std::string text, float x, float y, AlignType align = AlignType::left);
+    void set_font(SDL_Renderer* r, const std::string& path, const int& size);
+    void write(const std::string& text, const float& x, const float& y, const AlignType& align = AlignType::left);
     void unload_font();
 
 private:
@@ -33,7 +33,7 @@ private:
         int advance = 0.0f;
     };
 
-    void write_char(Glyph& glyph, float x, float y);
+    void write_char(Glyph& glyph, const float& x, const float& y);
 
     TTF_Font* font = nullptr;
     float font_size = 0.0f;

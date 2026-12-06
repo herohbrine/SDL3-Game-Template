@@ -16,7 +16,7 @@ public:
     //GETTERS
     
     //keyboard
-    bool get_key(SDL_Scancode key) const;
+    bool get_key(const SDL_Scancode& key) const;
     
     //mouse
     float get_mouse_x() const;

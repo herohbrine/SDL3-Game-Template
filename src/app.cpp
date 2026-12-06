@@ -1,7 +1,12 @@
 #include "app.hpp"
 
 //public
-App::App(int sw, int sh, int vw, int vh) : 
+App::App(
+    const int& sw, 
+    const int& sh, 
+    const int& vw, 
+    const int& vh
+) : 
     win_width(sw), 
     win_height(sh), 
     width(vw), 

@@ -2,8 +2,8 @@
 
 void Text::set_font(
     SDL_Renderer* r, 
-    std::string path, 
-    int size
+    const std::string& path, 
+    const int& size
 ) 
 {   
     renderer = r;
@@ -87,7 +87,7 @@ void Text::set_font(
 
 }
 
-void Text::write(std::string text, float x, float y, AlignType align) {
+void Text::write(const std::string& text, const float& x, const float& y, const AlignType& align) {
 
     float ox = 0;
     float oy = 0;
@@ -145,7 +145,7 @@ void Text::unload_font() {
 }
 
 //private
-void Text::write_char(Glyph& glyph, float x, float y) {
+void Text::write_char(Glyph& glyph, const float& x, const float& y) {
     //set x, y
     glyph.dst.x = x;
     glyph.dst.y = y;

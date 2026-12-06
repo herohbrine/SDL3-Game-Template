@@ -34,7 +34,7 @@ void Input::shutdown() {
 //GETTERS
 
 //keyboard
-bool Input::get_key(SDL_Scancode key) const {return keys[key];}
+bool Input::get_key(const SDL_Scancode& key) const {return keys[key];}
 
 //mouse
 float Input::get_mouse_x() const {return mouse_x;}

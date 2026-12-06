@@ -16,7 +16,7 @@ void Texman::init(SDL_Renderer* r) {
     nulltex = std::move(get("nulltex"));
 }
 
-void Texman::load(const std::string& path, const std::string& key, const bool aa) {
+void Texman::load(const std::string& path, const std::string& key, const bool& aa) {
 
     //check if key already exists
     if (textures.contains(key)) {
