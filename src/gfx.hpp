@@ -17,12 +17,15 @@ public:
     void draw_tex(
         const Texman::Texture* tex, 
         float x, 
-        float y, 
-        float sx = 1.0f, 
-        float sy = 1.0f,
-        float ox = 0.0f,
-        float oy = 0.0f,
-        float r = 0.0f 
+        float y,  
+        float scale_x          = 0.0f, 
+        float scale_y          = 0.0f,
+        float origin_x         = 0.0f,
+        float origin_y         = 0.0f,
+        float rot              = 0.0f,
+        float rot_origin_x     = 0.0f,
+        float rot_origin_y     = 0.0f,
+        SDL_FlipMode flip_mode = SDL_FLIP_NONE
     );
 
 private:

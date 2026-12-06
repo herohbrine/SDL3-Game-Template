@@ -32,7 +32,7 @@ public:
 
 private:
 
-    int best_fps = 0;
+    float rot = 0.0f;
 
     std::uint64_t last_time = SDL_GetTicksNS();
     float delta_time = 0.0f;

@@ -123,7 +123,7 @@ void App::handle_events() {
 
 void App::update() {
 
-    //TODO
+    rot = rot + 10 * get_dt();
 
 }
 
@@ -141,13 +141,9 @@ void App::draw() {
         100.0f   
     };  
 
-    if (get_fps() > best_fps) {
-        best_fps = get_fps();
-    }
+    gfx.draw_tex(texman.get("nulltex"), 400.0f, 400.0f, 100.0f, 100.0f, 1.0f, 1.0f, rot, 100.0f, 100.0f);
 
-    gfx.draw_tex(texman.get("nulltex"), 0.0f, 0.0f, 100.0f, 100.0f);
-
-    text.write(std::to_string(best_fps), 100, 100);
+    text.write(std::to_string(get_fps()), 100, 100);
 
     SDL_RenderPresent(renderer); //present screen
 
