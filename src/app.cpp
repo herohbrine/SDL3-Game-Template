@@ -133,7 +133,7 @@ void App::draw() {
         best_fps = get_fps();
     }
 
-    gfx.draw_tex(texman.get("nulltex"), 0.0f, 0.0f);
+    gfx.draw_tex(texman.get("nulltex"), 0.0f, 0.0f, 100.0f, 100.0f);
 
     text.write(std::to_string(best_fps), 100, 100);
 

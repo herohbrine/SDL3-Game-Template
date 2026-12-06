@@ -18,21 +18,26 @@ void Graphics::draw_tex(
 ) 
 {
 
+    //check renderer
     if (!renderer || !*renderer) {
         log::error("renderer is invalid!");
     }
 
+    //check textire
     if (!tex || !tex->texture) {
         log::error("Texture is invalid!");
         return;
     }
 
+    //get new x, y by ox, oy
     const float nx = x - ox;
     const float ny = y - oy;
 
+    //scale w, h by sx, sy
     const float w = tex->width * sx;
     const float h = tex->height * sy;
 
+    //make rect shape
     SDL_FRect dst = {
         nx, 
         ny, 
@@ -40,6 +45,7 @@ void Graphics::draw_tex(
         h
     };
 
+    //draw
     SDL_RenderTexture(*renderer, tex->texture, nullptr, &dst);
 
 }

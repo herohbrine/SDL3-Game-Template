@@ -10,7 +10,10 @@
 class Graphics {
 public:
 
+
     void init(SDL_Renderer** r);
+
+    //draws Texman::Texture
     void draw_tex(
         const Texman::Texture* tex, 
         const float& x, 
