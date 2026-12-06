@@ -41,8 +41,8 @@ float Input::get_mouse_x() const {return mouse_x;}
 float Input::get_mouse_y() const {return mouse_y;}
 void Input::get_mouse_pos(float* x, float* y) {
 
-    x = &mouse_x;
-    y = &mouse_y;
+    *x = mouse_x;
+    *y = mouse_y;
 
 }
 
@@ -58,10 +58,10 @@ void Input::get_mouse_state(
 ) 
 {
 
-    l = &mouse_left;
-    r = &mouse_right;
-    ll = &mouse_left_last;
-    rl = &mouse_right_last;
+    *l = mouse_left;
+    *r = mouse_right;
+    *ll = mouse_left_last;
+    *rl = mouse_right_last;
 
 }
 
@@ -75,11 +75,11 @@ void Input::get_mouse(
 ) 
 {
 
-    x = &mouse_x;
-    y = &mouse_y;
-    l = &mouse_left;
-    r = &mouse_right;
-    ll = &mouse_left_last;
-    rl = &mouse_right_last;
+    *x = mouse_x;
+    *y = mouse_y;
+    *l = mouse_left;
+    *r = mouse_right;
+    *ll = mouse_left_last;
+    *rl = mouse_right_last;
 
 }
