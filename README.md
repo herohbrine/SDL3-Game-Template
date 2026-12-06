@@ -10,7 +10,7 @@ Requires:
 
 **Linux**:
 
-run "make" in source directory
+run "make" in "SDL3-Game-Template" directory
 
 
 **Windows**:
