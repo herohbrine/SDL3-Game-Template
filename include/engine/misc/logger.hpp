@@ -2,7 +2,7 @@
 
 #include <iostream>
 
-namespace log {
+namespace logger {
 
     //declayer types of errors;
     enum class Type {
@@ -16,7 +16,7 @@ namespace log {
     using enum Type;
 
     //map Type to strings
-    inline std::string get_type_name(const Type& type) {
+    inline std::string getTypeName(const Type& type) {
         switch (type) {
             case Type::ldebug: return "DEBUG";
             case Type::lwarn: return "WARN";
@@ -29,8 +29,8 @@ namespace log {
     //general logging function
     template <typename... Args>
     inline void log(const Type& type, const Args&... args) {
-        std::cout << "[" << get_type_name(type) << "] : ";
-        (std::cout << ... << args) << std::endl;
+        std::cout << "[" << getTypeName(type) << "] : ";
+        (std::cout << ... << args) << '\n';
     }
 
     //debug log function

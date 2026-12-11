@@ -1,32 +1,27 @@
-#include "app.hpp"
+#include <game/game.hpp>
 
-//APP SETTINGS
-
-//window
-constexpr int window_width = 800;
-constexpr int window_height = 600;
-constexpr int virtual_width = 800;
-constexpr int virtual_height = 600;
+constexpr int windowWidth = 1920;
+constexpr int windowHeight = 1080;
+constexpr int virtualWidth = 1920;
+constexpr int virtualHeight = 1080;
 
 int main() {
 
-    //init app
-    App app(
-        window_width,
-        window_height,
-        virtual_width,
-        virtual_height
-    );
+    GameInstance game;
 
-    if (!app.init()) {
-        app.quit();
+    if (!game.init(
+        windowWidth,
+        windowHeight,
+        virtualWidth,
+        virtualHeight
+    ))
+    {
+        return -1;
     }
 
-    //mainloop
-    while (app.is_running()) {
-        app.run(); //app loop
+    while (game.isRunning()) {
+        game.run();
     }
 
-    app.shutdown();
     return 0;
 }
