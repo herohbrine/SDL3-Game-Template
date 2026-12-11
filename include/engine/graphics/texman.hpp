@@ -1,7 +1,11 @@
 #pragma once
 
+#include <iostream>
 #include <unordered_map>
 #include <memory>
+
+#include <SDL3/SDL.h>
+#include <SDL3_image/SDL_image.h>
 
 #include <engine/misc/logger.hpp>
 #include <engine/misc/utils.hpp>

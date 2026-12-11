@@ -16,6 +16,7 @@ bool Engine::init() {
 
     if (!app.init()) {return false;} 
     if (!texman.init(this)) {return false;} 
+    if (!graphics.init(this)) {return false;}
 
     texman.load("nulltex.png", "asshole");
 

@@ -49,6 +49,16 @@ void GameInstance::draw() {
 
     SDL_FRect dst = {100.0f, 100.0f, 100.0f, 100.0f};
 
+    gEngine.graphics.draw(
+        gEngine.texman.get("nulltex"), 
+        utils::vector::Vec2{0.0f, 0.0f},
+        utils::vector::Vec2{200.0f, 200.0f},
+        utils::vector::Vec2{1.0f, 1.0f},
+        dir,
+        utils::vector::Vec2{1.0f, 1.0f},
+        SDL_FLIP_NONE
+    );
+
     SDL_RenderFillRect(gEngine.app.getRenderer(), &dst);
 
 }

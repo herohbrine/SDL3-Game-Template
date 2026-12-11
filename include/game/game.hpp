@@ -15,7 +15,7 @@ public:
     //getters
     bool isRunning() const;
 
-private:
+private:    
 
     void update();
     void draw(); 

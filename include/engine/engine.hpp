@@ -2,6 +2,7 @@
 
 #include <engine/core/app.hpp>
 #include <engine/graphics/texman.hpp>
+#include <engine/graphics/graphics.hpp>
 
 class Engine {
 public:
@@ -11,6 +12,7 @@ public:
 
     App app;
     Texman texman;
+    Graphics graphics;
 
     bool init();
     void beginUpdate();

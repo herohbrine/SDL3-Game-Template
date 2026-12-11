@@ -46,6 +46,8 @@ void Texman::load(const std::string& filename, const std::string& key, bool aa) 
         return;
     }
 
+    SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST);
+
     SDL_GetTextureSize(texture, &t->w, &t->h);
     t->texture = texture;
 
