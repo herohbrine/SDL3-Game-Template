@@ -20,6 +20,7 @@ bool App::init() {
     if (!appInitSDL()) {return false;}
     if (!appInitWindow()) {return false;}
     if (!appInitRenderer()) {return false;}
+    if (!appInitTTF()) {return false;}
     if (!appInitLogicalDisplay()) {return false;}
 
     running = true;
@@ -99,7 +100,16 @@ bool App::appInitRenderer() {
 
     if (!renderer) {
         logger::fatal(SDL_GetError());
-        SDL_DestroyWindow(window);
+        return false;
+    }
+
+    return true;
+}
+
+bool App::appInitTTF() {
+
+    if (!TTF_Init()) {
+        logger::fatal(SDL_GetError());
         return false;
     }
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <engine/core/app.hpp>
+#include <engine/graphics/texman.hpp>
 
 class Engine {
 public:
@@ -9,6 +10,7 @@ public:
     ~Engine();
 
     App app;
+    Texman texman;
 
     bool init();
     void beginUpdate();

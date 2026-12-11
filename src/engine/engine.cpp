@@ -15,9 +15,11 @@ Engine::~Engine() {
 bool Engine::init() {
 
     if (!app.init()) {return false;} 
+    if (!texman.init(this)) {return false;} 
+
+    texman.load("nulltex.png", "asshole");
 
     return true;
-
 }
 
 void Engine::beginUpdate() {

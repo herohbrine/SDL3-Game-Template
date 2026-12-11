@@ -3,6 +3,8 @@
 #include <iostream>
 
 #include <SDL3/SDL.h>
+#include <SDL3_image/SDL_image.h>
+#include <SDL3_ttf/SDL_ttf.h>
 
 #include <engine/misc/logger.hpp>
 
@@ -31,6 +33,7 @@ private:
     bool appInitSDL();
     bool appInitWindow();
     bool appInitRenderer();
+    bool appInitTTF();
     bool appInitLogicalDisplay();
 
     SDL_Window* window = nullptr;
