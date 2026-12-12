@@ -108,18 +108,7 @@ void Text::write(
 
     utils::vector::Vec2 offset;
 
-    float textWidth = 0.0f;
-    for (char ch : text) {
-
-        auto it = glyphs.find(ch);
-
-        if (glyphs.end() == it) {continue;}
-
-        Glyph* g = it->second.get();
-
-        textWidth += g->advance * scale;
-
-    }
+    float textWidth = getTextWidth(text, scale);
 
     switch (align) {
 
@@ -140,17 +129,12 @@ void Text::write(
 
         Glyph* g = it->second.get();
 
-        utils::vector::Vec2 charPos(
-            pos.x + ix,
-            pos.y
+        putchar(
+            *g, 
+            utils::vector::Vec2{pos.x + ix, pos.y},
+            utils::vector::Vec2{0.0f, fontSize / 2.0f}, 
+            scale
         );
-
-        utils::vector::Vec2 charOrigin(
-            0.0f,
-            (fontSize * scale) / 2.0f
-        );
-
-        putchar(*g, charPos, charOrigin, scale);
 
         ix += g->advance * scale;
 
@@ -158,6 +142,7 @@ void Text::write(
 
 }
 
+//private
 void Text::putchar(
     const Glyph& glyph, 
     utils::vector::Vec2 pos, 
@@ -175,5 +160,24 @@ void Text::putchar(
         0.0f,
         origin
     );
+
+}
+
+float Text::getTextWidth(const std::string& text, float scale) {
+
+    float textWidth = 0.0f;
+    for (char ch : text) {
+
+        auto it = glyphs.find(ch);
+
+        if (glyphs.end() == it) {continue;}
+
+        Glyph* g = it->second.get();
+
+        textWidth += g->advance * scale;
+
+    }
+
+    return textWidth;
 
 }

@@ -62,6 +62,8 @@ private:
         float scale = 1.0f
     );
 
+    float getTextWidth(const std::string& text, float scale = 1.0f);
+
     Engine* gEngine = nullptr;
 
     TTF_Font* font = nullptr;

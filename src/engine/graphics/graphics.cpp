@@ -67,9 +67,6 @@ void Graphics::drawSDLTex(
 ) 
 {
 
-    logger::debug("drew x/y: ", pos.x, "/", pos.y);
-    logger::debug("drew w/h: ", dims.x, "/", dims.y);
-
     SDL_FRect box {
         pos.x - (scale.x * origin.x),
         pos.y - (scale.y * origin.y),

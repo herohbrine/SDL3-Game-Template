@@ -68,7 +68,7 @@ void GameInstance::draw() {
     );
 
     gEngine.text.write(
-        "FPS_FPS", 
+        std::to_string(bestFPS), 
         utils::vector::Vec2(100.0f, 100.0f),
         1.0f,
         Text::center
