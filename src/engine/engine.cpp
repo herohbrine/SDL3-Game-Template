@@ -26,6 +26,7 @@ bool Engine::init() {
 void Engine::beginUpdate() {
 
     calcDeltaTime();
+    time.update(deltaTime);
     handleEvents();
 
 }
@@ -75,7 +76,7 @@ void Engine::calcDeltaTime() {
 
     uint64_t curTime = SDL_GetTicksNS();
 
-    deltaTime = static_cast<float>(curTime - lastTime) / 1000000.0f;
+    deltaTime = static_cast<float>(curTime - lastTime) / 1000000000.0f;
     if (deltaTime <= 0.0f) {deltaTime = 0.00001;}
 
     lastTime = curTime;

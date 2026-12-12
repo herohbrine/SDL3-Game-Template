@@ -10,7 +10,13 @@ GameInstance::~GameInstance() {
 
 }
 
-bool GameInstance::init(int windowWidth, int windowHeight, int virtualWidth, int virtualHeight) {
+bool GameInstance::init(
+    int windowWidth, 
+    int windowHeight, 
+    int virtualWidth, 
+    int virtualHeight
+) 
+{
     
     if (!gEngine.init()) {return false;}
 
@@ -39,7 +45,10 @@ bool GameInstance::isRunning() const {return gEngine.isRunning();}
 //private
 void GameInstance::update() {
 
-
+    if (bestFPS < gEngine.getFps()) {
+        logger::debug(gEngine.getFps());
+        bestFPS = gEngine.getFps();
+    }
 
 }
 
@@ -54,7 +63,7 @@ void GameInstance::draw() {
         utils::vector::Vec2{0.0f, 0.0f},
         utils::vector::Vec2{200.0f, 200.0f},
         utils::vector::Vec2{1.0f, 1.0f},
-        dir,
+        45.0f,
         utils::vector::Vec2{1.0f, 1.0f},
         SDL_FLIP_NONE
     );

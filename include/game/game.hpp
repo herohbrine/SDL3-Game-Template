@@ -17,6 +17,8 @@ public:
 
 private:    
 
+    float bestFPS = 0.0f;
+
     void update();
     void draw(); 
     void shutdown();

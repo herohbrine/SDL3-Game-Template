@@ -1,60 +1,59 @@
 
-CXX = g++
-PKG_CONFIG = pkg-config
+CXX := g++
 
-TARGET = build/game-build
+TARGET := build/game-build
 
-# SDL libraries
-SDL_PACKAGES = sdl3 sdl3-ttf sdl3-image
+# SDL3 dependencies
+PKGS := sdl3 sdl3-image sdl3-ttf
 
-# Compiler settings
-CXXFLAGS = -std=c++20 -Wall -Wextra -O2
-CPPFLAGS = -Iinclude $(shell $(PKG_CONFIG) --cflags $(SDL_PACKAGES))
-LDFLAGS = $(shell $(PKG_CONFIG) --libs $(SDL_PACKAGES))
+# Include paths and compiler flags
+CPPFLAGS := -Iinclude $(shell pkg-config --cflags $(PKGS))
 
-# Find every cpp file recursively
-SRC = $(shell find src -type f -name '*.cpp')
+# C++ optimization flags
+CXXFLAGS := -std=c++20 \
+            -O3 \
+            -march=native \
+            -flto \
+            -DNDEBUG \
+            -Wall \
+            -Wextra
 
-# Generate object files inside build/
-OBJ = $(patsubst src/%.cpp,build/%.o,$(SRC))
-DEP = $(OBJ:.o=.d)
+# Linker flags
+LDFLAGS := -flto
+LDLIBS := $(shell pkg-config --libs $(PKGS))
 
-.DEFAULT_GOAL := all
+# Automatically find source files
+SRC := $(shell find src -type f -name '*.cpp')
 
-.PHONY: all clean run dump rebuild
+# Generate object and dependency file paths
+OBJ := $(patsubst src/%.cpp,build/%.o,$(SRC))
+DEP := $(OBJ:.o=.d)
 
-# Default build
+# Targets
+.PHONY: all clean run rebuild
+
 all: $(TARGET)
 
 # Link executable
 $(TARGET): $(OBJ)
-	@mkdir -p $(dir $@)
-	$(CXX) $(OBJ) -o $@ $(LDFLAGS)
+	@mkdir -p $(@D)
+	$(CXX) $(OBJ) -o $@ $(LDFLAGS) $(LDLIBS)
 
 # Compile source files
 build/%.o: src/%.cpp
-	@mkdir -p $(dir $@)
+	@mkdir -p $(@D)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -MMD -MP -c $< -o $@
 
-# Include automatically generated header dependencies
--include $(DEP)
-
 # Run executable
-run: $(TARGET)
+run: all
 	./$(TARGET)
 
-# Remove build directory
+# Clean build files
 clean:
 	rm -rf build
 
-# Clean, rebuild, and run
-rebuild:
-	clear
-	$(MAKE) clean
-	$(MAKE) all
-	$(MAKE) run
+# Rebuild everything
+rebuild: clean all
 
-# Dump source files
-dump:
-	clear
-	./dump.sh
+# Include generated dependencies
+-include $(DEP)
