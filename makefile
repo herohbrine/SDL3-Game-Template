@@ -34,6 +34,12 @@ DEP := $(OBJ:.o=.d)
 
 all: $(TARGET)
 
+clear:
+	clear
+
+dump: clear
+	./dump.sh
+
 # Link executable
 $(TARGET): $(OBJ)
 	@mkdir -p $(@D)
@@ -53,7 +59,7 @@ clean:
 	rm -rf build
 
 # Rebuild everything
-rebuild: clean all
+rebuild: clear clean all run
 
 # Include generated dependencies
 -include $(DEP)

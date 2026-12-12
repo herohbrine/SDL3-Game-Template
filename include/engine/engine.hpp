@@ -3,6 +3,7 @@
 #include <engine/core/app.hpp>
 #include <engine/graphics/texman.hpp>
 #include <engine/graphics/graphics.hpp>
+#include <engine/graphics/text.hpp>
 #include <engine/core/timer.hpp>
 
 class Engine {
@@ -14,6 +15,7 @@ public:
     App app;
     Texman texman;
     Graphics graphics;
+    Text text;
     Time time;
 
     bool init();

@@ -46,7 +46,6 @@ bool GameInstance::isRunning() const {return gEngine.isRunning();}
 void GameInstance::update() {
 
     if (bestFPS < gEngine.getFps()) {
-        logger::debug(gEngine.getFps());
         bestFPS = gEngine.getFps();
     }
 
@@ -54,7 +53,7 @@ void GameInstance::update() {
 
 void GameInstance::draw() {
 
-    SDL_SetRenderDrawColor(gEngine.app.getRenderer(), 255, 0, 0, 0);
+    SDL_SetRenderDrawColor(gEngine.app.getRenderer(), 255, 0, 0, 255);
 
     SDL_FRect dst = {100.0f, 100.0f, 100.0f, 100.0f};
 
@@ -66,6 +65,13 @@ void GameInstance::draw() {
         45.0f,
         utils::vector::Vec2{1.0f, 1.0f},
         SDL_FLIP_NONE
+    );
+
+    gEngine.text.write(
+        "FPS_FPS", 
+        utils::vector::Vec2(100.0f, 100.0f),
+        1.0f,
+        Text::center
     );
 
     SDL_RenderFillRect(gEngine.app.getRenderer(), &dst);

@@ -17,6 +17,7 @@ bool Engine::init() {
     if (!app.init()) {return false;} 
     if (!texman.init(this)) {return false;} 
     if (!graphics.init(this)) {return false;}
+    if (!text.setFont(this, "font.ttf", 16)) {return false;}
 
     texman.load("nulltex.png", "asshole");
 
@@ -39,7 +40,7 @@ void Engine::endUpdate() {
 
 void Engine::beginDraw() {
 
-    SDL_SetRenderDrawColor(app.getRenderer(), 0, 0, 0, 0);
+    SDL_SetRenderDrawColor(app.getRenderer(), 0, 0, 0, 255);
     SDL_RenderClear(app.getRenderer());
 
 }
